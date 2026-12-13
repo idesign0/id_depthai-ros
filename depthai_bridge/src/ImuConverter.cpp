@@ -94,7 +94,7 @@ void ImuConverter::toRosMsg(std::shared_ptr<dai::IMUData> inData, std::deque<Imu
             auto gyro = inData->packets[i].gyroscope;
 
             ImuMsgs::Imu msg;
-            std::chrono::_V2::steady_clock::time_point tstamp;
+            std::chrono::steady_clock::time_point tstamp;
             if(getBaseDeviceTimestamp)
                 tstamp = accel.getTimestampDevice();
             else
@@ -124,7 +124,7 @@ void ImuConverter::toRosDaiMsg(std::shared_ptr<dai::IMUData> inData, std::deque<
             auto rot = inData->packets[i].rotationVector;
             auto magn = inData->packets[i].magneticField;
             depthai_ros_msgs::msg::ImuWithMagneticField msg;
-            std::chrono::_V2::steady_clock::time_point tstamp;
+            std::chrono::steady_clock::time_point tstamp;
             if(getBaseDeviceTimestamp)
                 tstamp = accel.getTimestampDevice();
             else
