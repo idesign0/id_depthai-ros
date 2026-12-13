@@ -26,7 +26,7 @@ void TrackDetectionConverter::updateRosBaseTime() {
 
 void TrackDetectionConverter::toRosMsg(std::shared_ptr<dai::Tracklets> trackData, std::deque<depthai_ros_msgs::msg::TrackDetection2DArray>& opDetectionMsgs) {
     // setting the header
-    std::chrono::_V2::steady_clock::time_point tstamp;
+    std::chrono::steady_clock::time_point tstamp;
     if(_getBaseDeviceTimestamp)
         tstamp = trackData->getTimestampDevice();
     else

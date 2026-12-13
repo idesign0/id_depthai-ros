@@ -77,7 +77,7 @@ ImageMsgs::Image ImageConverter::toRosMsgRawPtr(std::shared_ptr<dai::ImgFrame> i
     if(updateRosBaseTimeOnToRosMsg) {
         updateRosBaseTime();
     }
-    std::chrono::_V2::steady_clock::time_point tstamp;
+    std::chrono::steady_clock::time_point tstamp;
     if(getBaseDeviceTimestamp)
         if(addExpOffset)
             tstamp = inData->getTimestampDevice(expOffset);
@@ -250,7 +250,7 @@ ImageMsgs::CompressedImage ImageConverter::toRosCompressedMsg(std::shared_ptr<da
     if(updateRosBaseTimeOnToRosMsg) {
         updateRosBaseTime();
     }
-    std::chrono::_V2::steady_clock::time_point tstamp;
+    std::chrono::steady_clock::time_point tstamp;
     if(getBaseDeviceTimestamp)
         if(addExpOffset)
             tstamp = getOffsetTimestamp(inData->getTimestampDevice(), expOffset, inData->getExposureTime());
@@ -276,7 +276,7 @@ FFMPEGMsgs::FFMPEGPacket ImageConverter::toRosFFMPEGPacket(std::shared_ptr<dai::
     if(updateRosBaseTimeOnToRosMsg) {
         updateRosBaseTime();
     }
-    std::chrono::_V2::steady_clock::time_point tstamp;
+    std::chrono::steady_clock::time_point tstamp;
     if(getBaseDeviceTimestamp)
         if(addExpOffset)
             tstamp = getOffsetTimestamp(inData->getTimestampDevice(), expOffset, inData->getExposureTime());
