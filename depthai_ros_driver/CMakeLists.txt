@@ -97,9 +97,12 @@ add_library(
 )
 
 ament_target_dependencies(${SENSOR_LIB_NAME} ${SENSOR_DEPS})
+# The sensor nodes construct NNWrapper/SpatialNNWrapper (nn_nodes): link it explicitly,
+# since macOS (two-level namespace) does not allow undefined symbols in shared libraries.
 target_link_libraries(
   ${SENSOR_LIB_NAME}
   ${COMMON_LIB_NAME}
+  ${PROJECT_NAME}_nn_nodes  # NN_LIB_NAME is only set below
 )
 set(NN_LIB_NAME ${PROJECT_NAME}_nn_nodes)
 add_library(
