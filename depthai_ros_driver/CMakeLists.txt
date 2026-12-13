@@ -93,7 +93,10 @@ target_link_libraries(
   ${nav_msgs_TARGETS}
   ${std_msgs_TARGETS}
   ${std_srvs_TARGETS}
-  tf2_ros::tf2_ros)
+  tf2_ros::tf2_ros
+  # camera/stereo construct NNWrapper/SpatialNNWrapper from nn_nodes; macOS (two-level
+  # namespace) does not allow undefined symbols in shared libraries. NN_LIB_NAME is set below.
+  ${PROJECT_NAME}_nn_nodes)
 
 set(NN_LIB_NAME ${PROJECT_NAME}_nn_nodes)
 add_library(
@@ -105,6 +108,13 @@ target_link_libraries(
   ${NN_LIB_NAME}
   PUBLIC ${COMMON_LIB_NAME} depthai::core depthai_bridge::depthai_bridge
   rclcpp::rclcpp ${vision_msgs_TARGETS})
+if(APPLE)
+  # sensor_nodes and nn_nodes reference each other (camera/stereo construct NN wrappers,
+  # the NN wrappers call SensorWrapper::getUnderlyingNode). macOS cannot link a cycle of
+  # shared libraries, so resolve nn_nodes' references into sensor_nodes at load time; every
+  # user (the driver library and node) links both.
+  target_link_options(${NN_LIB_NAME} PRIVATE "LINKER:-undefined,dynamic_lookup")
+endif()
 
 add_library(
   ${PROJECT_NAME} SHARED
